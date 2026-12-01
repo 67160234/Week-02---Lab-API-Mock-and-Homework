@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1600" viewBox="0 0 1280 1600">
+  <defs>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#2864dc"/>
+    </marker>
+    <marker id="arrow-teal" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#0c968b"/>
+    </marker>
+    <marker id="arrow-purple" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#8754d6"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Tahoma, sans-serif; fill: #162b49; }
+      .subtitle { font-size: 18px; fill: #53647b; }
+      .box-title { font-size: 23px; font-weight: 700; fill: #fff; }
+      .box-detail { font-size: 16px; fill: #fff; }
+      .label { font-size: 15px; font-weight: 600; }
+      .small { font-size: 14px; fill: #53647b; }
+      .flow { font-size: 15px; font-weight: 600; }
+    </style>
+  </defs>
+  <rect width="1280" height="1600" fill="#f4f7fb"/>
+  <text x="640" y="58" text-anchor="middle" style="font-size:30px;font-weight:700">Lab 02: Personal Smart Campus Assistant</text>
+  <text x="640" y="91" text-anchor="middle" class="subtitle">Architecture · HTTP request/response · Reference date 2026-12-02 (Asia/Bangkok)</text>
+  <text x="640" y="124" text-anchor="middle" class="small">ชื่อ: รัชตะ วงษ์สาคู · รหัสนักศึกษา: 67160234</text>
+
+  <rect x="360" y="155" width="560" height="94" rx="12" fill="#183253"/>
+  <text x="640" y="192" text-anchor="middle" class="box-title">Gradio User Interface</text>
+  <text x="640" y="221" text-anchor="middle" class="box-detail">main.py · http://127.0.0.1:7860 · Student ID + คำถาม</text>
+
+  <line x1="640" y1="250" x2="640" y2="287" stroke="#2864dc" stroke-width="4" marker-end="url(#arrow-blue)"/>
+  <text x="660" y="274" class="label">question + student_id</text>
+
+  <rect x="360" y="296" width="560" height="112" rx="12" fill="#2864dc"/>
+  <text x="640" y="337" text-anchor="middle" class="box-title">Intent Router</text>
+  <text x="640" y="366" text-anchor="middle" class="box-detail">intent_router.py · route() / route_intent()</text>
+  <text x="640" y="390" text-anchor="middle" class="box-detail">schedule · room · integrated · unknown</text>
+
+  <rect x="970" y="306" width="250" height="92" rx="12" fill="#8754d6" stroke="#6e3fc0" stroke-dasharray="8 6" stroke-width="2"/>
+  <text x="1095" y="342" text-anchor="middle" class="box-title" style="font-size:19px">Gemini Router</text>
+  <text x="1095" y="370" text-anchor="middle" class="box-detail">optional · fallback to rules</text>
+  <line x1="970" y1="352" x2="925" y2="352" stroke="#8754d6" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arrow-purple)"/>
+
+  <line x1="640" y1="409" x2="640" y2="451" stroke="#2864dc" stroke-width="4" marker-end="url(#arrow-blue)"/>
+  <text x="660" y="438" class="label">selected intent</text>
+
+  <rect x="360" y="460" width="560" height="122" rx="12" fill="#2864dc"/>
+  <text x="640" y="504" text-anchor="middle" class="box-title">Integration Controller</text>
+  <text x="640" y="535" text-anchor="middle" class="box-detail">integration_controller.py · answer()</text>
+  <text x="640" y="559" text-anchor="middle" class="box-detail">handle_schedule() · handle_rooms() · handle_integrated()</text>
+
+  <line x1="640" y1="583" x2="640" y2="625" stroke="#2864dc" stroke-width="4" marker-end="url(#arrow-blue)"/>
+  <text x="660" y="612" class="label">get_schedule() / get_available_rooms()</text>
+
+  <rect x="360" y="634" width="560" height="105" rx="12" fill="#2864dc"/>
+  <text x="640" y="676" text-anchor="middle" class="box-title">REST API Clients</text>
+  <text x="640" y="707" text-anchor="middle" class="box-detail">api_clients.py · requests · timeout · ApiError</text>
+
+  <path d="M475 740 L330 824" fill="none" stroke="#2864dc" stroke-width="4" marker-end="url(#arrow-blue)"/>
+  <path d="M805 740 L950 824" fill="none" stroke="#2864dc" stroke-width="4" marker-end="url(#arrow-blue)"/>
+  <text x="264" y="793" text-anchor="middle" class="label">HTTP GET + JSON · :8001</text>
+  <text x="1017" y="793" text-anchor="middle" class="label">HTTP GET + JSON · :8002</text>
+
+  <rect x="80" y="835" width="500" height="142" rx="12" fill="#2864dc"/>
+  <text x="330" y="880" text-anchor="middle" class="box-title">Schedule Service · System A</text>
+  <text x="330" y="912" text-anchor="middle" class="box-detail">FastAPI · GET /api/schedule</text>
+  <text x="330" y="941" text-anchor="middle" class="box-detail">student_id · date (optional)</text>
+
+  <rect x="700" y="835" width="500" height="142" rx="12" fill="#2864dc"/>
+  <text x="950" y="880" text-anchor="middle" class="box-title">Room Availability · System B</text>
+  <text x="950" y="912" text-anchor="middle" class="box-detail">FastAPI · GET /api/rooms/available</text>
+  <text x="950" y="941" text-anchor="middle" class="box-detail">date · start · end</text>
+
+  <line x1="330" y1="979" x2="330" y2="1035" stroke="#0c968b" stroke-width="4" marker-end="url(#arrow-teal)"/>
+  <line x1="950" y1="979" x2="950" y2="1035" stroke="#0c968b" stroke-width="4" marker-end="url(#arrow-teal)"/>
+  <text x="350" y="1014" class="label">read JSON</text>
+  <text x="970" y="1014" class="label">read JSON</text>
+
+  <rect x="80" y="1045" width="500" height="90" rx="12" fill="#0c968b"/>
+  <text x="330" y="1083" text-anchor="middle" class="box-title">Mock Data</text>
+  <text x="330" y="1111" text-anchor="middle" class="box-detail">students.json + schedules.json</text>
+
+  <rect x="700" y="1045" width="500" height="90" rx="12" fill="#0c968b"/>
+  <text x="950" y="1083" text-anchor="middle" class="box-title">Mock Data</text>
+  <text x="950" y="1111" text-anchor="middle" class="box-detail">rooms.json · rooms + bookings</text>
+
+  <rect x="80" y="1170" width="1120" height="1" fill="#c8d2df"/>
+  <text x="80" y="1210" style="font-size:22px;font-weight:700">Integrated query: “หลังจากเรียนเสร็จ มีห้องไหนว่างให้ทำงานกลุ่มบ้าง?”</text>
+
+  <g>
+    <rect x="80" y="1240" width="205" height="82" rx="9" fill="#fff" stroke="#2864dc" stroke-width="2"/>
+    <text x="182" y="1273" text-anchor="middle" class="flow">1 · UI</text>
+    <text x="182" y="1299" text-anchor="middle" class="small">รับคำถาม + Student ID</text>
+    <line x1="288" y1="1281" x2="333" y2="1281" stroke="#2864dc" stroke-width="3" marker-end="url(#arrow-blue)"/>
+
+    <rect x="340" y="1240" width="205" height="82" rx="9" fill="#fff" stroke="#2864dc" stroke-width="2"/>
+    <text x="442" y="1273" text-anchor="middle" class="flow">2 · Router</text>
+    <text x="442" y="1299" text-anchor="middle" class="small">จำแนก integrated</text>
+    <line x1="548" y1="1281" x2="593" y2="1281" stroke="#2864dc" stroke-width="3" marker-end="url(#arrow-blue)"/>
+
+    <rect x="600" y="1240" width="205" height="82" rx="9" fill="#fff" stroke="#2864dc" stroke-width="2"/>
+    <text x="702" y="1273" text-anchor="middle" class="flow">3 · Controller</text>
+    <text x="702" y="1299" text-anchor="middle" class="small">เรียก Schedule API</text>
+    <line x1="808" y1="1281" x2="853" y2="1281" stroke="#2864dc" stroke-width="3" marker-end="url(#arrow-blue)"/>
+
+    <rect x="860" y="1240" width="340" height="82" rx="9" fill="#fff" stroke="#2864dc" stroke-width="2"/>
+    <text x="1030" y="1273" text-anchor="middle" class="flow">4 · คำนวณ + Room API</text>
+    <text x="1030" y="1299" text-anchor="middle" class="small">หาเวลาเลิก · ค้นหาช่วงถัดไป 2 ชม.</text>
+  </g>
+
+  <text x="80" y="1380" class="small">เวลาเปิดทำการ 08:00–20:00 · ช่วงจองเป็น [start, end) · หากเหลือน้อยกว่า 30 นาทีจะไม่ค้นหาห้อง</text>
+  <line x1="80" y1="1430" x2="125" y2="1430" stroke="#2864dc" stroke-width="4"/>
+  <text x="136" y="1435" class="small">HTTP/API call</text>
+  <line x1="300" y1="1430" x2="345" y2="1430" stroke="#0c968b" stroke-width="4"/>
+  <text x="356" y="1435" class="small">data store</text>
+  <line x1="490" y1="1430" x2="535" y2="1430" stroke="#8754d6" stroke-width="4" stroke-dasharray="7 5"/>
+  <text x="546" y="1435" class="small">AI ทางเลือก</text>
+</svg>
